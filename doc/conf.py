@@ -1,4 +1,4 @@
-# Copyright (c) 2020 Open Source Robotics Foundation, Inc.
+# Copyright (c) 2026, Open Source Robotics Foundation, Inc.
 #
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are met:
@@ -10,7 +10,7 @@
 #      notice, this list of conditions and the following disclaimer in the
 #      documentation and/or other materials provided with the distribution.
 #
-#    * Neither the name of the copyright holder nor the names of its
+#    * Neither the name of the Willow Garage nor the names of its
 #      contributors may be used to endorse or promote products derived from
 #      this software without specific prior written permission.
 #
@@ -26,28 +26,35 @@
 # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
-# This launch file shows how to launch robot_state_publisher with a URDF
-# first processed using the xacro python API.
+# Configuration file for the Sphinx documentation builder.
+#
+# This file only contains a selection of the most common options. For a full
+# list see the documentation:
+# https://www.sphinx-doc.org/en/master/usage/configuration.html
 
-import os
+# -- General configuration ---------------------------------------------------
 
-import launch
-import launch_ros.actions
-from launch_ros.substitutions import FindPackageShare
+extensions = [
+    'sphinx_rtd_theme',
+]
 
-import xacro
+source_suffix = '.rst'
+master_doc = 'index'
 
+# rosdoc2 adds these files to the documentation: they would duplicate the pages
+# of this package.
+exclude_patterns = ['user_docs', 'user_docs.rst', 'user_docs_tutorials.rst',
+                    '__readme_include.rst']
 
-def generate_launch_description():
-    pkg_share = FindPackageShare('robot_state_publisher').find('robot_state_publisher')
-    urdf_dir = os.path.join(pkg_share, 'urdf')
-    xacro_file = os.path.join(urdf_dir, 'test-desc.urdf.xacro')
-    doc = xacro.process_file(xacro_file)
-    robot_desc = doc.toprettyxml(indent='  ')
-    params = {'robot_description': robot_desc}
-    rsp = launch_ros.actions.Node(package='robot_state_publisher',
-                                  executable='robot_state_publisher',
-                                  output='both',
-                                  parameters=[params])
+# -- Project information -----------------------------------------------------
 
-    return launch.LaunchDescription([rsp])
+project = 'robot_state_publisher'
+copyright = '2026, Open Source Robotics Foundation, Inc.'  # noqa: A001
+author = 'Karsten Knese, Shane Loretz'
+
+pygments_style = 'sphinx'
+
+# -- Options for HTML output -------------------------------------------------
+
+html_theme = 'sphinx_rtd_theme'
+htmlhelp_basename = 'robot_state_publisher_doc'
