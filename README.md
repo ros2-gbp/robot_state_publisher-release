@@ -1,3 +1,26 @@
+## robot_state_publisher (rolling) - 3.6.5-1
+
+The packages in the `robot_state_publisher` repository were released into the `rolling` distro by running `/usr/bin/bloom-release -r rolling -t rolling -y --no-web --override-release-repository-push-url https://github.com/ros2-gbp/robot_state_publisher-release.git robot_state_publisher` on `Wed, 23 Dec 2026 19:12:35 -0000`
+
+The `robot_state_publisher` package was released.
+
+Version of package(s) in repository `robot_state_publisher`:
+
+- upstream repository: https://github.com/ros/robot_state_publisher.git
+- release repository: https://github.com/ros2-gbp/robot_state_publisher-release.git
+- rosdistro version: `3.6.4-1`
+- old version: `3.6.4-1`
+- new version: `3.6.5-1`
+
+Versions of tools used:
+
+- bloom version: `0.14.4`
+- catkin_pkg version: `1.1.1`
+- rosdep version: `0.27.0`
+- rosdistro version: `1.1.0`
+- vcstools version: `0.1.42`
+
+
 ## robot_state_publisher (rolling) - 3.6.4-1
 
 The packages in the `robot_state_publisher` repository were released into the `rolling` distro by running `/usr/bin/bloom-release --rosdistro rolling robot_state_publisher --override-release-repository-push-url https://github.com/ros2-gbp/robot_state_publisher-release.git -y --no-web` on `Fri, 11 Dec 2026 16:30:13 -0000`
