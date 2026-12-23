@@ -52,7 +52,9 @@ Things to know:
 * A ``mimic`` joint follows another joint: its position is ``multiplier * position + offset``.
   It doesn't need to be in ``/joint_states``.
 * ``floating`` joints are not published: another node, like a localization node, must publish them.
-* ``JointState`` messages need a stamp (``header.stamp``): see :ref:`Known issues`.
+* ``JointState`` messages need a stamp (``header.stamp``): messages without one are ignored, with a warning.
+  ``ros2 topic pub`` needs ``header: {stamp: now}``.
+  With ``ignore_timestamp``, they are published with the stamp 0: tf2 can only use them for the latest transform, not at a given time.
 
 2. Topics
 ---------
@@ -92,7 +94,9 @@ Published:
 * ``frame_prefix`` (string, default ``""``): a prefix for the names of all the frames, like ``robot1/``.
   With it, several robots with the same URDF can publish on the same ``/tf``.
 
-``publish_frequency``, ``ignore_timestamp`` and ``frame_prefix`` can be changed while the node runs, but see :ref:`Known issues`.
+``publish_frequency``, ``ignore_timestamp`` and ``frame_prefix`` can be changed while the node runs, in both modes.
+When ``frame_prefix`` or the URDF changes, ``/tf_static`` is published again, from scratch:
+nodes that start later only get the new fixed joints, but nodes that already run keep the old ones too.
 
 4. Giving the URDF
 ------------------
@@ -141,17 +145,3 @@ makes it fail with ``Couldn't parse parameter override rule``. Launch files don'
 The ``launch`` directory of this package has more examples, in Python and XML.
 
 ``robot_state_publisher`` is also a component, ``robot_state_publisher::RobotStatePublisher``, that can be loaded in a component container.
-
-.. _Known issues:
-
-5. Known issues
----------------
-
-* ``JointState`` messages without a stamp (``header.stamp`` is 0) are ignored, without a warning: nothing is published on ``/tf``.
-  ``ros2 topic pub`` needs ``header: {stamp: now}``.
-  With ``ignore_timestamp``, they are published with the stamp 0: tf2 can only use them for the latest transform, not at a given time.
-* Changing ``frame_prefix`` while the node runs only changes ``/tf``: ``/tf_static`` keeps the old prefix, until the URDF changes.
-* With ``use_robot_description_topic``, changing ``publish_frequency``, ``ignore_timestamp`` or ``frame_prefix`` while the node runs has no effect,
-  and ``publish_frequency`` accepts invalid values, like 0.
-* When the URDF changes, the fixed joints that were removed stay on ``/tf_static``.
-* The C++ API documentation of ``publishTransforms()`` and ``publishFixedTransforms()`` names the topics ``/tf2`` and ``/tf2_static``: they are ``/tf`` and ``/tf_static``.
